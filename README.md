@@ -133,6 +133,6 @@ Even with a fixed BIOS (or on `2A94:A829` factory units), `ExclusiveAndWake` on 
 
 ## Tested On
 - **Hardware:** Lenovo ThinkPad E14 Gen 6 AMD (`21M4S45100`), BIOS `R2KET39W (1.28)` (`03/18/2026`)
-- **Panel:** BOE `NV140WUM-T02` (G2Touch `0x2A94:0xA846`)
+- **Panel:** BOE `NV140WUM-T02` (G2Touch `0x2A94:0xA846`, OEM factory-installed)
 - **OS / Kernel:** Bazzite 45 (Fedora 45 atomic), kernel `7.3.9-ogc1.1.fc45.x86_64`
 - **Status:** Touchscreen working out of the box with `hid-multitouch`; `s2idle` suspend/resume verified clean (5-minute lid-close sleep, wake on lid open IRQ 9) when wakeup is disabled.
