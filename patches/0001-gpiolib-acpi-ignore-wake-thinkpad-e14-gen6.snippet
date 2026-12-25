@@ -1,0 +1,24 @@
+# Reference draft — NOT yet compiled or tested against mainline Linux.
+# Verify target file path (drivers/gpio/gpiolib-acpi-quirks.c vs gpiolib-acpi.c)
+# and exact struct/callback definitions against the kernel tree before submitting.
+#
+# Also note: on ThinkPad E14 Gen 6 BIOS R2KET39W (1.28), the DSDT sets
+# ExclusiveAndWake on GPIO 0x20 (pin 32) for \_SB.I2CA.TPNL (GTCH7503).
+# With wakeup enabled, closing the lid causes a ~5s spurious s2idle resume
+# via pinctrl_amd (IRQ 7). Disabling wakeup on the device yields clean s2idle
+# sleep waking only on lid open (IRQ 9).
+#
+# Runtime workaround (without kernel patch):
+#   gpiolib_acpi.ignore_wake=GTCH7503:00@32
+
+	{
+		.callback = acpi_gpio_ignore_wake,
+		.ident = "Lenovo ThinkPad E14 Gen 6",
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad E14 Gen 6"),
+		},
+		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
+			.ignore_wake = "GTCH7503:00@32",
+		},
+	},
